@@ -1,11 +1,12 @@
 package com.example.addressbookapp.controller;
 
+import com.example.addressbookapp.dto.AddressBookDTO;
+import com.example.addressbookapp.model.AddressBookData;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -13,7 +14,8 @@ import java.util.Map;
 public class AddressBookController {
 
     @GetMapping("/")
-    public ResponseEntity<Map<String, String>> getAllContacts(){
+    public ResponseEntity<Map<String, String>> getAllContacts() {
+
         Map<String, String> response = new HashMap<>();
         response.put("message", "GET Request Successful");
 
@@ -32,27 +34,28 @@ public class AddressBookController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<Map<String, Object>> createContact(
-            @RequestBody Map<String, Object> contact) {
+    public ResponseEntity<AddressBookData> createContact(
+            @RequestBody AddressBookDTO addressBookDTO) {
 
-        Map<String, Object> response = new HashMap<>();
-        response.put("message", "POST Request Successful");
-        response.put("data", contact);
+        AddressBookData addressBook = new AddressBookData(
+                addressBookDTO.getName(),
+                addressBookDTO.getPhoneNumber()
+        );
 
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
+        return new ResponseEntity<>(addressBook, HttpStatus.CREATED);
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<Map<String, Object>> updateContact(
+    public ResponseEntity<AddressBookData> updateContact(
             @PathVariable int id,
-            @RequestBody Map<String, Object> contact) {
+            @RequestBody AddressBookDTO addressBookDTO) {
 
-        Map<String, Object> response = new HashMap<>();
-        response.put("message", "PUT Request Successful");
-        response.put("id", id);
-        response.put("data", contact);
+        AddressBookData addressBook = new AddressBookData(
+                addressBookDTO.getName(),
+                addressBookDTO.getPhoneNumber()
+        );
 
-        return new ResponseEntity<>(response, HttpStatus.OK);
+        return new ResponseEntity<>(addressBook, HttpStatus.OK);
     }
 
     @DeleteMapping("/delete/{id}")
@@ -65,5 +68,4 @@ public class AddressBookController {
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
-
 }
