@@ -2,6 +2,7 @@ package com.example.addressbookapp.controller;
 
 import com.example.addressbookapp.dto.AddressBookDTO;
 import com.example.addressbookapp.model.AddressBookData;
+import com.example.addressbookapp.service.AddressBookService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +13,12 @@ import java.util.Map;
 @RestController
 @RequestMapping("/addressbook")
 public class AddressBookController {
+
+    private final AddressBookService addressBookService;
+
+    public AddressBookController(AddressBookService addressBookService) {
+        this.addressBookService = addressBookService;
+    }
 
     @GetMapping("/")
     public ResponseEntity<Map<String, String>> getAllContacts() {
@@ -37,10 +44,8 @@ public class AddressBookController {
     public ResponseEntity<AddressBookData> createContact(
             @RequestBody AddressBookDTO addressBookDTO) {
 
-        AddressBookData addressBook = new AddressBookData(
-                addressBookDTO.getName(),
-                addressBookDTO.getPhoneNumber()
-        );
+        AddressBookData addressBook =
+                addressBookService.createContact(addressBookDTO);
 
         return new ResponseEntity<>(addressBook, HttpStatus.CREATED);
     }
@@ -50,10 +55,8 @@ public class AddressBookController {
             @PathVariable int id,
             @RequestBody AddressBookDTO addressBookDTO) {
 
-        AddressBookData addressBook = new AddressBookData(
-                addressBookDTO.getName(),
-                addressBookDTO.getPhoneNumber()
-        );
+        AddressBookData addressBook =
+                addressBookService.updateContact(addressBookDTO);
 
         return new ResponseEntity<>(addressBook, HttpStatus.OK);
     }
