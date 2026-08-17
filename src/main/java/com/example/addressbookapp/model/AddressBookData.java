@@ -2,15 +2,25 @@ package com.example.addressbookapp.model;
 
 public class AddressBookData {
 
+    private int id;
     private String name;
     private String phoneNumber;
 
     public AddressBookData() {
     }
 
-    public AddressBookData(String name, String phoneNumber) {
+    public AddressBookData(int id, String name, String phoneNumber) {
+        this.id = id;
         this.name = name;
         this.phoneNumber = phoneNumber;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getName() {
