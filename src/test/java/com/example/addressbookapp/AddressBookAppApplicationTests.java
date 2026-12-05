@@ -1,3 +1,4 @@
+
 package com.example.addressbookapp;
 
 import org.junit.jupiter.api.Test;
@@ -8,6 +9,6 @@ class AddressBookAppApplicationTests {
 
     @Test
     void contextLoads() {
+        // Verifies that the Spring Boot application context loads.
     }
-
 }
